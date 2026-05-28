@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - Imperial Place</title>
+    <style>
+        :root {
+            --primary: #d4af37; /* Cor dourada da Imperial Place */
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --link: #94a3b8;
+            --success: #22c55e;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Container Principal */
+        .register-container {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        h1 { margin-bottom: 5px; font-size: 1.5rem; color: var(--primary); }
+        p { color: var(--link); margin-bottom: 25px; font-size: 0.9rem; }
+
+        .form-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 0.85rem; }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover { background: #b8962d; }
+
+        .login-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--link);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .login-link:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <img src="Gemini_Generated_Image_38swy438swy438sw.png" alt="Imperial Place Logo" class="logo-img">
+    
+    <h1>Criar Conta 📍</h1>
+    <p>Comece a estruturar a sua rotina de sucesso.</p>
+
+    <form id="registerForm">
+        <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="regEmail" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+            <label>Palavra-passe (Senha)</label>
+            <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <div class="form-group">
+            <label>Confirmar Palavra-passe</label>
+            <input type="password" id="regConfirmPassword" placeholder="Repita a palavra-passe" required>
+        </div>
+        <button type="submit" class="btn-register">Registar Conta</button>
+    </form>
+
+    <a href="Login.html" class="login-link">Já tem uma conta? Faça Login</a>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(evento) {
+        evento.preventDefault(); // Impede o reload da página
+
+        const email = document.getElementById('regEmail').value;
+        const senha = document.getElementById('regPassword').value;
+        const confirmarSenha = document.getElementById('regConfirmPassword').value;
+
+        // 1. Critério de Aceitação da HU 11: Validação de Senha Forte
+        if (senha.length < 6) {
+            alert("A palavra-passe precisa de ter pelo menos 6 caracteres para sua segurança.");
+            return;
+        }
+
+        // 2. Validação de igualdade de senhas
+        if (senha !== confirmarSenha) {
+            alert("As palavras-passes inseridas não são iguais!");
+            return;
+        }
+
+        // 3. Simulação de Banco de Dados: Verifica se o e-mail já existe
+        let utilizadoresCadastrados = JSON.parse(localStorage.getItem('utilizadores')) || [];
+        
+        const existe = utilizadoresCadastrados.find(user => user.email === email);
+        if (existe) {
+            alert("Este e-mail já se encontra registado no sistema!");
+            return;
+        }
+
+        // 4. Salvar o novo utilizador (Criptografia seria feita no Back-End real, aqui salvamos em formato de objeto)
+        const novoUtilizador = {
+            email: email,
+            senha: senha // Em produção, isto será encriptado com hash seguro
+        };
+
+        utilizadoresCadastrados.push(novoUtilizador);
+        localStorage.setItem('utilizadores', JSON.stringify(utilizadoresCadastrados));
+
+        alert("Conta criada com sucesso! Redirecionando para a página de Login...");
+        
+        // Redireciona o utilizador para a página de Login para estrear a nova conta
+        window.location.href = 'Login.html';
+    });
+</script>
+
+</body>
+</html>

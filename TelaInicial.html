@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Caminho de Metas</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --success: #22c55e;
+            --danger: #ef4444; /* Cor para indicar atrasos */
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container { width: 100%; max-width: 450px; }
+
+        header { text-align: center; margin-bottom: 30px; }
+        
+        /* Identificador do usuário logado */
+        .user-badge {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Estilo do Caminho (Timeline) */
+        .roadmap {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px dashed #334155;
+        }
+
+        .task-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        /* Bolinha do Caminho */
+        .task-card::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            background: #334155;
+            border: 4px solid var(--bg);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        /* Estado de Tarefa Próxima (Destaque) */
+        .task-card.next { border: 2px solid var(--primary); box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); }
+        .task-card.next::before { background: var(--primary); }
+
+        /* Estado de Tarefa Concluída */
+        .task-card.done { opacity: 0.6; border: 1px solid var(--success); }
+        .task-card.done::before { background: var(--success); }
+
+        /* Estado de Tarefa Atrasada (Critério da HU 10) */
+        .task-card.late { border: 2px solid var(--danger); box-shadow: 0 0 15px rgba(239, 68, 68, 0.2); }
+        .task-card.late::before { background: var(--danger); }
+
+        .task-header { display: flex; justify-content: space-between; align-items: center; }
+        .time-tag { background: #334155; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+
+        .btn-check {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-check:disabled { background: var(--success); cursor: default; }
+        .btn-late { background: var(--danger) !important; }
+
+        .status-msg { font-size: 0.8rem; color: #94a3b8; margin-top: 5px; display: block; }
+        .late-msg { color: var(--danger) !important; font-weight: bold; }
+        
+        .btn-logout {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="user-badge" id="userDisplay">Sessão: Carregando...</span>
+        <h1>📍 Meu Caminho</h1>
+        <p>Bata o ponto nas suas metas diárias</p>
+        <button class="btn-logout" onclick="logout()">Sair da conta</button>
+        <a href="CadastroTarefa.html" style="color: #6366f1; font-weight: bold; font-size: 0.9rem; text-decoration: none; display: block; margin-top: 10px;">➕ Adicionar Nova Meta</a>
+    </header>
+
+    <div class="roadmap">
+        <div class="task-card done" id="task1">
+            <div class="task-header">
+                <strong>Café da Manhã</strong>
+                <span class="time-tag">07:30</span>
+            </div>
+            <span class="status-msg">✅ Ponto batido às 07:32</span>
+        </div>
+
+        <div class="task-card next" id="task2">
+            <div class="task-header">
+                <strong>Refeição Focal</strong>
+                <span class="time-tag">14:00</span>
+            </div>
+            <p style="font-size: 0.9rem; margin: 10px 0;">Organize seus horários para não atrasar.</p>
+            <button class="btn-check" onclick="baterPonto('task2')">BATER PONTO</button>
+        </div>
+
+        <div class="task-card late" id="task3">
+            <div class="task-header">
+                <strong>Revisão de Metas Diárias</strong>
+                <span class="time-tag">10:00</span>
+            </div>
+            <span class="status-msg late-msg">⚠️ Atenção: Horário limite ultrapassado!</span>
+            <button class="btn-check btn-late" onclick="baterPonto('task3')">REGISTRAR ATRASO</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Segurança da Sprint: Verifica se o usuário passou pela tela de login
+    window.onload = function() {
+        const sessaoAtiva = localStorage.getItem('sessaoAtiva');
+        const usuarioEmail = localStorage.getItem('usuarioEmail');
+
+        if (sessaoAtiva !== 'true' || !usuarioEmail) {
+            alert("Acesso negado. Por favor, faça login primeiro.");
+            window.location.href = 'Login.html';
+        } else {
+            // Atualiza dinamicamente o e-mail do usuário no topo da tela
+            document.getElementById('userDisplay').innerText = `Usuário: ${usuarioEmail}`;
+        }
+    };
+
+    function baterPonto(id) {
+        const card = document.getElementById(id);
+        const agora = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        // Remove classes temporárias de pendência ou atraso
+        card.classList.remove('next', 'late');
+        card.classList.add('done');
+        
+        // Altera o botão e desativa novas interações
+        const btn = card.querySelector('button');
+        btn.innerText = "PONTO BATIDO!";
+        btn.className = "btn-check"; 
+        btn.disabled = true;
+        
+        // Atualiza ou limpa mensagens antigas de erro/aviso
+        const msgAntiga = card.querySelector('.late-msg');
+        if (msgAntiga) msgAntiga.remove();
+
+        const msg = document.createElement('span');
+        msg.className = 'status-msg';
+        msg.innerText = `✅ Ponto batido às ${agora}`;
+        card.appendChild(msg);
+
+        alert("Meta registrada com sucesso! Continue evoluindo.");
+    }
+
+    // Função para encerrar a sessão com segurança
+    function logout() {
+        localStorage.clear();
+        window.location.href = 'Login.html';
+    }
+</script>
+
+</body>
+</html>

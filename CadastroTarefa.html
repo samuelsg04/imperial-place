@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Meta - Imperial Place</title>
+    <style>
+        :root {
+            --primary: #d4af37; /* Dourado Imperial */
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --link: #94a3b8;
+            --success: #22c55e;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 { font-size: 1.4rem; margin-bottom: 5px; color: var(--primary); }
+        p { color: var(--link); font-size: 0.85rem; margin: 0; }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid var(--primary);
+            border-color: transparent;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #0f172a;
+        }
+
+        .btn-primary:hover { background: #b8962d; }
+
+        .btn-secondary {
+            background: #334155;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover { background: #475569; }
+
+        /* Alerta de feedback visual */
+        .feedback-alert {
+            display: none;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <header>
+        <h1>📍 Criar Novo Compromisso</h1>
+        <p>Preencha os dados abaixo para estruturar sua rotina.</p>
+    </header>
+
+    <div class="feedback-alert" id="feedbackMsg">
+        🎉 Meta guardada automaticamente com sucesso!
+    </div>
+
+    <form id="taskForm">
+        <div class="form-group">
+            <label for="taskTitle">Título da Meta/Tarefa</label>
+            <input type="text" id="taskTitle" placeholder="Ex: Treino de Alta Intensidade, Estudo de Front-End" required>
+        </div>
+
+        <div class="form-group">
+            <label for="taskDesc">Descrição (Opcional)</label>
+            <textarea id="taskDesc" placeholder="Adicione detalhes importantes sobre este compromisso..."></textarea>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="taskDate">Data</label>
+                <input type="date" id="taskDate" required>
+            </div>
+            <div class="form-group">
+                <label for="taskTime">Horário</label>
+                <input type="time" id="taskTime" required>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="TelaInicial.html" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar Meta</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Segurança da Sprint: Garante que apenas usuários logados acessem a criação
+    window.onload = function() {
+        if (localStorage.getItem('sessaoAtiva') !== 'true') {
+            alert("Acesso negado. Faça login para cadastrar tarefas.");
+            window.location.href = 'Login.html';
+        }
+        
+        // Define automaticamente a data de hoje no input como facilitador de UX
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('taskDate').value = hoje;
+    };
+
+    document.getElementById('taskForm').addEventListener('submit', function(evento) {
+        evento.preventDefault(); // Impede o reload da página
+
+        // Captura os dados inseridos
+        const titulo = document.getElementById('taskTitle').value;
+        const descricao = document.getElementById('taskDesc').value;
+        const data = document.getElementById('taskDate').value;
+        const hora = document.getElementById('taskTime').value;
+
+        // Cria a estrutura do objeto (Simulando a lógica de Banco de Dados da HU 1)
+        const novaTarefa = {
+            id: Date.now(), // Gera um ID único provisório
+            titulo: titulo,
+            descricao: descricao,
+            data: data,
+            hora: hora,
+            status: 'pendente'
+        };
+
+        // Simula o salvamento automático guardando em um array no localStorage
+        let tarefasSalvas = JSON.parse(localStorage.getItem('listaTarefas')) || [];
+        tarefasSalvas.push(novaTarefa);
+        localStorage.setItem('listaTarefas', JSON.stringify(tarefasSalvas));
+
+        // Critério de Aceitação da HU 2: Feedback visual imediato ao salvar
+        const feedback = document.getElementById('feedbackMsg');
+        feedback.style.display = 'block';
+
+        // Desativa os campos temporariamente para simular o processo de escrita
+        document.getElementById('taskForm').reset();
+
+        // Aguarda 2 segundos exibindo o sucesso e redireciona o usuário para o Dashboard atualizado
+        setTimeout(() => {
+            window.location.href = 'TelaInicial.html';
+        }, 2000);
+    });
+</script>
+
+</body>
+</html>

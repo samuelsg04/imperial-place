@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Imperial Place</title>
+    <style>
+        :root {
+            --primary: #d4af37; /* Cor dourada da Imperial Place */
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --link: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Navegação Superior */
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .btn-signup-top {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-signup-top:hover {
+            background: var(--primary);
+            color: #0f172a;
+        }
+
+        /* Container Principal */
+        .login-container {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        /* Estilização da Logo Imperial Place */
+        .logo-img {
+            width: 200px; /* Tamanho ajustado para a logo */
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        h1 { margin-bottom: 5px; font-size: 1.5rem; }
+        p { color: var(--link); margin-bottom: 25px; font-size: 0.9rem; }
+
+        .form-group { text-align: left; margin-bottom: 20px; position: relative; }
+        label { display: block; margin-bottom: 8px; font-size: 0.85rem; }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--link); 
+            text-decoration: none;
+            margin-top: 5px;
+            transition: 0.2s;
+        }
+
+        .forgot-password:hover { color: var(--primary); }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background: #b8962d; }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a href="cadastro.html" class="btn-signup-top">Criar Conta</a>
+</nav>
+
+<div class="login-container">
+    <img src="aaaaaaaaaaaa.png" alt="Imperial Place Logo" class="logo-img">
+    
+    <h1>Bem-vindo 📍</h1>
+    <p>Acesse seu caminho de metas.</p>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+            <a href="#" class="forgot-password">Esqueceu a senha?</a>
+        </div>
+        <button type="submit" class="btn-login">Entrar</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(evento) {
+        evento.preventDefault(); // Impede o recarregamento automático da página ao submeter
+
+        // Captura os valores digitados nos inputs
+        const email = document.getElementById('email').value;
+        const senha = document.getElementById('password').value;
+
+        // Critério de Aceitação da HU 11: Validação de Senha Forte
+        // Rejeita tentativas com senhas vulneráveis (menos de 6 caracteres)
+        if (senha.length < 6) {
+            alert("Segurança violada: A senha precisa de ter pelo menos 6 caracteres.");
+            return;
+        }
+
+        // Registo de monitorização no ambiente de desenvolvimento
+        console.log(`Tentativa de autenticação para o utilizador: ${email}`);
+        
+        // Simulação do fluxo de sucesso (Mock técnico antes da integração com a API real)
+        if (email && senha.length >= 6) {
+            
+            // Guarda o estado e os dados do utilizador na sessão local do navegador
+            localStorage.setItem('sessaoAtiva', 'true');
+            localStorage.setItem('usuarioEmail', email);
+
+            alert("Autenticação efetuada com sucesso! Redirecionando para o seu Caminho de Metas...");
+            
+            // Redireciona o fluxo da aplicação diretamente para o Dashboard (TelaInicial.html)
+            window.location.href = 'TelaInicial.html';
+        } else {
+            alert("Credenciais incorretas ou inválidas.");
+        }
+    });
+</script>
+
+</body>
+</html>

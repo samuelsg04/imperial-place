@@ -1,0 +1,26 @@
+name: pipeline-ci-imperial-place
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validacao-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Copiar os ficheiros do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar o Validador de HTML (HTMLHint)
+        run: npm install -g htmlhint
+
+      - name: Validar Sintaxe dos Ficheiros HTML
+        run: htmlhint "**/*.html"
